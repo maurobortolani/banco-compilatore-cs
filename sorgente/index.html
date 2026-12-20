@@ -20,7 +20,7 @@
       }
     };
     // riscaldamento: la prima compilazione con errori dava i messaggi in inglese (risorse italiane caricate dopo, 20/12)
-    let pronto = Blazor.start()
+    let pronto = Blazor.start({ applicationCulture: 'it-IT' })   // messaggi di Roslyn in italiano, qualunque sia la lingua del browser
       .then(() => esegui('int x = 1', '')).then(() => esegui('int x = 1', ''))
       .catch(() => {})
       .then(() => { parent.postMessage({ banco: 'cs', pronto: true }, '*'); });

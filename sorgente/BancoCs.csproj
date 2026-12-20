@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
     <PublishTrimmed>false</PublishTrimmed>
+    <!-- solo le traduzioni italiane dei messaggi del compilatore -->
+    <SatelliteResourceLanguages>it</SatelliteResourceLanguages>
     <!-- con il runtime 10.0.2 dell SDK Roslyn esaurisce lo stack nel browser: serve il 10.0.16 o successivo -->
     <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
   </PropertyGroup>

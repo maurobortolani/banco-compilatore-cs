@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <title>Banco — compilatore C#</title>
   <base href="/banco-compilatore-cs/">
-  <link href="_framework/dotnet.vo0ub3o20l.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-AcqGzw4dn1yhzX6r6dMVyigwLnUE4DnYmhjfZL9iSfo=" />
+  <link href="_framework/dotnet.wepe190tv8.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-KB0woNdZZgsWSxtXhHoEoHGWciOOiKzXS4bmmcQTjjo=" />
   <script type="importmap">{
   "imports": {
     "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.sqtsbfbg9z.js",
     "./_framework/dotnet.native.js": "./_framework/dotnet.native.bbiwzaak48.js",
     "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.vo0ub3o20l.js"
+    "./_framework/dotnet.js": "./_framework/dotnet.wepe190tv8.js"
   },
   "scopes": {},
   "integrity": {
     "./_framework/blazor.webassembly.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
     "./_framework/blazor.webassembly.sqtsbfbg9z.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
-    "./_framework/dotnet.js": "sha256-AcqGzw4dn1yhzX6r6dMVyigwLnUE4DnYmhjfZL9iSfo=",
+    "./_framework/dotnet.js": "sha256-KB0woNdZZgsWSxtXhHoEoHGWciOOiKzXS4bmmcQTjjo=",
     "./_framework/dotnet.native.bbiwzaak48.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
     "./_framework/dotnet.native.js": "sha256-SdDlvEu8c0iHGxmLq87F729/b/ZV4MXsRiYPEBeHugI=",
     "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
     "./_framework/dotnet.runtime.l54crp4aof.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
-    "./_framework/dotnet.vo0ub3o20l.js": "sha256-AcqGzw4dn1yhzX6r6dMVyigwLnUE4DnYmhjfZL9iSfo="
+    "./_framework/dotnet.wepe190tv8.js": "sha256-KB0woNdZZgsWSxtXhHoEoHGWciOOiKzXS4bmmcQTjjo="
   }
 }</script>
 </head>
@@ -38,7 +38,7 @@
       }
     };
     // riscaldamento: la prima compilazione con errori dava i messaggi in inglese (risorse italiane caricate dopo, 20/12)
-    let pronto = Blazor.start()
+    let pronto = Blazor.start({ applicationCulture: 'it-IT' })   // messaggi di Roslyn in italiano, qualunque sia la lingua del browser
       .then(() => esegui('int x = 1', '')).then(() => esegui('int x = 1', ''))
       .catch(() => {})
       .then(() => { parent.postMessage({ banco: 'cs', pronto: true }, '*'); });
