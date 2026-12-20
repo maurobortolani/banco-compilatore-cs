@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Banco — compilatore C#</title>
+  <base href="/banco-compilatore-cs/">
+  <link rel="preload" id="webassembly" />
+  <script type="importmap"></script>
+</head>
+<body>
+  <p>Compilatore C# di Banco (IAL FVG Pordenone). Questa pagina si usa solo dentro il portale.</p>
+  <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
+  <script>
+    // coda: una compilazione alla volta; il codice gira sul filo della pagina (la guardia ferma i cicli dopo 5 s)
+    let pronto = Blazor.start().then(() => { parent.postMessage({ banco: 'cs', pronto: true }, '*'); });
+    window.addEventListener('message', async (ev) => {
+      const d = ev.data || {};
+      if (d.banco !== 'cs' || typeof d.sorgente !== 'string') return;
+      await pronto;
+      let r;
+      try { r = JSON.parse(await DotNet.invokeMethodAsync('BancoCs', 'Esegui', d.sorgente.slice(0, 100000), String(d.ingresso || '').slice(0, 100000))); }
+      catch (e) { r = { ok: false, uscita: 'Errore interno: ' + (e.message || e) }; }
+      ev.source.postMessage(Object.assign({ banco: 'cs', id: d.id }, r), ev.origin === 'null' ? '*' : ev.origin);
+    });
+  </script>
+</body>
+</html>
