@@ -30,17 +30,24 @@
   <script src="_framework/blazor.webassembly.sqtsbfbg9z.js" autostart="false"></script>
   <script>
     // coda: una compilazione alla volta; il codice gira sul filo della pagina (la guardia ferma i cicli dopo 5 s)
-    // riscaldamento: la prima compilazione dava i messaggi in inglese (risorse italiane di Roslyn caricate dopo, 20/12)
+    // Blazor.start() finisce prima che l'assembly BancoCs sia caricato: si riprova finché risponde (max ~30 s)
+    const esegui = async (src, inp) => {
+      for (let i = 0; ; i++) {
+        try { return await DotNet.invokeMethodAsync('BancoCs', 'Esegui', src, inp); }
+        catch (e) { if (i > 300 || !/no loaded assembly/.test(String(e && e.message || e))) throw e; await new Promise((r) => setTimeout(r, 100)); }
+      }
+    };
+    // riscaldamento: la prima compilazione con errori dava i messaggi in inglese (risorse italiane caricate dopo, 20/12)
     let pronto = Blazor.start()
-      .then(() => DotNet.invokeMethodAsync('BancoCs', 'Esegui', 'int x = 1', ''))
-      .then(() => DotNet.invokeMethodAsync('BancoCs', 'Esegui', 'int x = 1', ''))
+      .then(() => esegui('int x = 1', '')).then(() => esegui('int x = 1', ''))
+      .catch(() => {})
       .then(() => { parent.postMessage({ banco: 'cs', pronto: true }, '*'); });
     window.addEventListener('message', async (ev) => {
       const d = ev.data || {};
       if (d.banco !== 'cs' || typeof d.sorgente !== 'string') return;
       await pronto;
       let r;
-      try { r = JSON.parse(await DotNet.invokeMethodAsync('BancoCs', 'Esegui', d.sorgente.slice(0, 100000), String(d.ingresso || '').slice(0, 100000))); }
+      try { r = JSON.parse(await esegui(d.sorgente.slice(0, 100000), String(d.ingresso || '').slice(0, 100000))); }
       catch (e) { r = { ok: false, uscita: 'Errore interno: ' + (e.message || e) }; }
       ev.source.postMessage(Object.assign({ banco: 'cs', id: d.id }, r), ev.origin === 'null' ? '*' : ev.origin);
     });
