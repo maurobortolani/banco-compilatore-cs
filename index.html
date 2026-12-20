@@ -30,7 +30,11 @@
   <script src="_framework/blazor.webassembly.sqtsbfbg9z.js" autostart="false"></script>
   <script>
     // coda: una compilazione alla volta; il codice gira sul filo della pagina (la guardia ferma i cicli dopo 5 s)
-    let pronto = Blazor.start().then(() => { parent.postMessage({ banco: 'cs', pronto: true }, '*'); });
+    // riscaldamento: la prima compilazione dava i messaggi in inglese (risorse italiane di Roslyn caricate dopo, 20/12)
+    let pronto = Blazor.start()
+      .then(() => DotNet.invokeMethodAsync('BancoCs', 'Esegui', 'int x = 1', ''))
+      .then(() => DotNet.invokeMethodAsync('BancoCs', 'Esegui', 'int x = 1', ''))
+      .then(() => { parent.postMessage({ banco: 'cs', pronto: true }, '*'); });
     window.addEventListener('message', async (ev) => {
       const d = ev.data || {};
       if (d.banco !== 'cs' || typeof d.sorgente !== 'string') return;
